@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: tg-invite-checker
+    name: telegram-invite-checker
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    buildCommand: python -m zipfile -e telegram-invite-checker-render.zip . && pip install -r telegram-invite-checker/requirements.txt
+    startCommand: cd telegram-invite-checker && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: APP_USERNAME
         sync: false
@@ -15,4 +15,6 @@ services:
       - key: TELEGRAM_API_HASH
         sync: false
       - key: CHECK_DELAY_SECONDS
-        value: "1.5"
+        value: "1.2"
+      - key: MAX_UPLOAD_MB
+        value: "10"
